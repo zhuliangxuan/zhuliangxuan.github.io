@@ -95,8 +95,22 @@ img{max-width:100%;display:block}
 .refresh:disabled{opacity:.6;cursor:default}
 .status{font-size:12.5px;color:var(--muted);white-space:nowrap}
 
+/* ---------- 版本列表侧栏 ---------- */
+.cl-layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:30px;align-items:start;max-width:1080px;margin:0 auto;padding-top:34px}
+.ver-nav{position:sticky;top:calc(64px + 64px + 16px);max-height:calc(100vh - 170px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;box-shadow:var(--shadow)}
+.ver-nav h3{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:1px;padding:0 10px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ver-nav a{display:block;font-size:13px;color:var(--muted);padding:6px 10px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;transition:background .2s,color .2s}
+.ver-nav a:hover{background:var(--chip-bg);color:var(--brand)}
+.ver-nav a.active{background:var(--chip-bg);color:var(--brand);font-weight:700}
+.ver-nav a .d{opacity:.55;font-size:11px;margin-left:4px}
+.ver-nav::-webkit-scrollbar{width:5px}
+.ver-nav::-webkit-scrollbar-thumb{background:var(--brand);border-radius:5px}
+.load-more{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 40px}
+.load-more button{border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:9px 24px;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s}
+.load-more button:hover{transform:translateY(-2px);border-color:var(--brand)}
+
 /* ---------- 时间轴 ---------- */
-.timeline{position:relative;max-width:880px;margin:0 auto;padding:44px 0 20px 54px}
+.timeline{position:relative;max-width:880px;margin:0;padding:10px 0 0 54px}
 .timeline::before{content:"";position:absolute;left:18px;top:74px;bottom:40px;width:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2),transparent);opacity:.55}
 .ver{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,opacity .6s}
 .ver:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
@@ -127,7 +141,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0
 .toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,80px);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .35s;z-index:300;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 12px rgba(134,59,255,.7);border-radius:0 3px 3px 0;transition:width .1s linear}
-@media(max-width:960px){.nav-links{display:none}.menu-btn{display:block}.nav .nav-cta{display:none}.cl-title{font-size:34px}}
+@media(max-width:960px){.nav-links{display:none}.menu-btn{display:block}.nav .nav-cta{display:none}.cl-title{font-size:34px}.cl-layout{grid-template-columns:1fr;gap:0;padding-top:24px}.ver-nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px;padding:12px;margin-bottom:18px}.ver-nav h3{width:100%;padding:0 4px 8px}.ver-nav a{padding:4px 9px;font-size:12px}.ver-nav a .d{display:none}}
 @media(max-width:620px){.cl-hero{padding:42px 0 38px}.cl-title{font-size:28px}.cl-sub{font-size:14px}.cl-stat{min-width:calc(50% - 14px);flex:1}.status{width:100%}.timeline{padding-left:38px}.timeline::before{left:10px}.ver::before{left:-36px}.ver{padding:18px 17px;border-radius:15px}.ver-no{font-size:19px}.ver-file{display:none}.items li{font-size:14px}}
 </style>
 </head>
@@ -185,10 +199,14 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0
   </div>
 </div>
 
-<!-- 时间轴 -->
-<main class="wrap">
-  <div class="timeline" id="timeline"></div>
-  <div class="empty" id="empty" hidden>没有匹配的更新记录，换个关键词试试。</div>
+<!-- 版本列表 + 时间轴 -->
+<main class="wrap cl-layout">
+  <nav class="ver-nav" id="verNav"><h3>版本列表</h3><div id="verNavList"></div></nav>
+  <div>
+    <div class="timeline" id="timeline"></div>
+    <div class="empty" id="empty" hidden>没有匹配的更新记录，换个关键词试试。</div>
+    <div class="load-more" id="loadMore"></div>
+  </div>
 </main>
 
 <!-- 页脚 -->
@@ -217,8 +235,9 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
   var REPO='zhuliangxuan/zhuliangxuan.github.io';
   var API_URL='https://api.github.com/repos/'+REPO+'/contents/versions?ref=master';
   var base=(window.CHANGELOG_SNAPSHOT&&window.CHANGELOG_SNAPSHOT.versions)||[];
-  var extra=[],keyword='';
+  var extra=[],keyword='',PAGE=5,shown=0,curList=[],io;
   var tl=document.getElementById('timeline'),empty=document.getElementById('empty');
+  var navList=document.getElementById('verNavList'),loadMore=document.getElementById('loadMore');
   var statusEl=document.getElementById('status'),refreshBtn=document.getElementById('refresh');
   var toast=document.getElementById('toast'),toastTimer;
 
@@ -255,6 +274,42 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
     });
     return arr.length?'<ol class="items">'+arr.join('')+'</ol>':'<p class="no-items">该版本暂无更新说明。</p>';
   }
+  function cardHtml(e,i){
+    return '<article class="ver reveal'+(i===0&&!keyword?' latest':'')+'" id="v'+esc(e.v)+'">'+
+      '<div class="ver-head">'+
+        '<span class="ver-no">v'+esc(e.v)+'</span>'+
+        (i===0&&!keyword?'<span class="tag-latest">最新版本</span>':'')+
+        (e.d?'<time class="ver-date">'+esc(fmt(e.d))+'</time>':'')+
+        '<span class="ver-file">versions/'+esc(e.v)+'.txt</span>'+
+      '</div>'+items(e.c)+
+    '</article>';
+  }
+  function renderNav(list){
+    if(!list.length){navList.innerHTML='';return}
+    navList.innerHTML=list.map(function(e){
+      return '<a href="#v'+esc(e.v)+'" data-v="'+esc(e.v)+'">v'+esc(e.v)+(e.d?'<span class="d">'+esc(fmt(e.d).slice(5))+'</span>':'')+'</a>';
+    }).join('');
+  }
+  function renderMore(){
+    var frag=document.createDocumentFragment();
+    for(var i=shown;i<Math.min(shown+PAGE,curList.length);i++){
+      var wrap=document.createElement('div');
+      wrap.innerHTML=cardHtml(curList[i],i);
+      frag.appendChild(wrap.firstChild);
+    }
+    tl.appendChild(frag);
+    shown=Math.min(shown+PAGE,curList.length);
+    if(io)tl.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    updateLoadMore();
+  }
+  function updateLoadMore(){
+    if(shown>=curList.length){
+      loadMore.innerHTML=curList.length?'<span>已显示全部 '+curList.length+' 个版本</span>':'';
+    }else{
+      loadMore.innerHTML='<button type="button" id="moreBtn">加载更多（剩余 '+(curList.length-shown)+' 个）↓</button>';
+      document.getElementById('moreBtn').addEventListener('click',renderMore);
+    }
+  }
   function render(){
     var seen={},all=[];
     base.concat(extra).forEach(function(e){
@@ -266,23 +321,37 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
     document.getElementById('statLatest').textContent=all.length?'v'+all[0].v:'—';
     document.getElementById('statDate').textContent=all.length?(fmt(all[0].d)||'—'):'—';
     var kw=keyword.trim().toLowerCase();
-    var list=kw?all.filter(function(e){return (e.v+' '+e.c).toLowerCase().indexOf(kw)>=0}):all;
-    empty.hidden=list.length>0;
-    tl.innerHTML=list.map(function(e,i){
-      return '<article class="ver reveal'+(!kw&&i===0?' latest':'')+'" id="v'+esc(e.v)+'">'+
-        '<div class="ver-head">'+
-          '<span class="ver-no">v'+esc(e.v)+'</span>'+
-          (!kw&&i===0?'<span class="tag-latest">最新版本</span>':'')+
-          (e.d?'<time class="ver-date">'+esc(fmt(e.d))+'</time>':'')+
-          '<span class="ver-file">versions/'+esc(e.v)+'.txt</span>'+
-        '</div>'+items(e.c)+
-      '</article>';
-    }).join('');
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
-    },{threshold:.06});
-    tl.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    curList=kw?all.filter(function(e){return (e.v+' '+e.c).toLowerCase().indexOf(kw)>=0}):all;
+    empty.hidden=curList.length>0;
+    renderNav(curList);
+    tl.innerHTML='';shown=0;
+    if(!io){
+      io=new IntersectionObserver(function(es){
+        es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+      },{threshold:.06});
+    }
+    renderMore();
   }
+  // 侧栏点击：确保目标卡片已加载，再跳转
+  navList.addEventListener('click',function(ev){
+    var a=ev.target.closest('a[data-v]');if(!a)return;
+    var v=a.getAttribute('data-v'),idx=curList.findIndex(function(e){return e.v===v});
+    if(idx<0)return;
+    ev.preventDefault();
+    while(shown<=idx)renderMore();
+    var card=document.getElementById('v'+v);
+    if(card){card.scrollIntoView({behavior:'smooth',block:'start'});setActiveNav(v)}
+  });
+  function setActiveNav(v){
+    navList.querySelectorAll('a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-v')===v)});
+  }
+  // 滚动高亮当前版本 + 滚动到底自动加载
+  window.addEventListener('scroll',function(){
+    var cards=tl.querySelectorAll('.ver'),best=null,bestTop=Infinity;
+    cards.forEach(function(c){var t=c.getBoundingClientRect().top;if(t<220&&t>=-c.offsetHeight&&Math.abs(t)<bestTop){bestTop=Math.abs(t);best=c}});
+    if(best)setActiveNav(best.id.slice(2));
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-240&&shown<curList.length)renderMore();
+  },{passive:true});
   function readText(name,item){
     return fetch('versions/'+encodeURIComponent(name),{cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('local');return r.text()})
