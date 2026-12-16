@@ -17,7 +17,7 @@ assets/
 └── gzh.jpg           # 公众号「阿哲君极客世界」二维码
 versions/
 ├── 0.5.28.txt        # 一版一文件：文件名 = 版本号，内容 = 逐条更新说明
-├── ...               # 每次发版只需新增一个 txt，不用改页面
+├── ...               # 共 52 个版本（0.4.5 ~ 0.5.28），每次发版只需新增一个 txt
 └── snapshot.js       # 内置基线快照（离线 / API 不可达时兜底）
 ```
 
@@ -25,7 +25,7 @@ versions/
 
 | 要改什么 | 改哪里 |
 |---|---|
-| 新增版本更新记录 | 把 `waypoint/更新说明/<版本>.txt` 拷进 `versions/`（页面通过 GitHub API 自动发现） |
+| 新增版本更新记录 | 把 `waypoint/更新说明/<版本>.txt` 拷进 `versions/`（页面通过 GitHub API 自动发现）；未发版的新版本不要拷入 |
 | 版本号 / 下载链接 | 主页已从 `waypoint-data` 的 `update.json` 动态读取，一般无需手改 |
 | QQ 群二维码 | 替换 `assets/qq-group.jpg`（建议宽度 ≤700px、≤100KB） |
 | 公众号二维码 | 替换 `assets/gzh.jpg` |
