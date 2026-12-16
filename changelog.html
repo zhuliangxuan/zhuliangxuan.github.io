@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新记录 — 百宝箱</title>
+<meta name="description" content="百宝箱全部版本更新记录：按版本倒序展示每个版本号、发布日期与逐条更新内容。">
+<meta name="keywords" content="百宝箱,更新记录,更新日志,版本历史,百宝箱更新">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#863bff">
+<style>
+:root{
+  --brand:#863bff;--brand-2:#b44bff;--brand-3:#5b7cfa;
+  --grad:linear-gradient(135deg,#5b7cfa 0%,#863bff 55%,#b44bff 100%);
+  --bg:#f6f5fb;--bg-soft:#ffffff;--card:#ffffff;--text:#1c1b29;--muted:#5f5d72;
+  --line:rgba(28,27,41,.1);--chip-bg:rgba(134,59,255,.08);
+  --shadow:0 10px 30px -12px rgba(60,35,150,.18);
+  --shadow-lg:0 24px 60px -20px rgba(60,35,150,.28);
+  --nav-bg:rgba(255,255,255,.78);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e0d16;--bg-soft:#151423;--card:#171627;--text:#eceaf6;--muted:#a29fc0;
+    --line:rgba(236,234,246,.12);--chip-bg:rgba(180,75,255,.14);
+    --shadow:0 10px 30px -12px rgba(0,0,0,.5);--shadow-lg:0 24px 60px -20px rgba(0,0,0,.6);
+    --nav-bg:rgba(14,13,22,.8);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--brand),var(--brand-2));border-radius:10px;border:2px solid var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(135deg,#5b7cfa 0%,#863bff 55%,#b44bff 100%);box-shadow:0 0 12px rgba(134,59,255,.7);border-radius:0 3px 3px 0;transition:width .1s linear}
+@keyframes grad-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes dot-pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 11px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.8,.25,1),transform .6s cubic-bezier(.22,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:26px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo img{width:28px;height:28px}
+.nav-spacer{flex:1}
+.nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted);align-items:center}
+.nav-links a{position:relative;padding:6px 0;white-space:nowrap;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--brand);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--grad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 22px -10px rgba(134,59,255,.8)}
+.btn-sm{padding:9px 18px;font-size:13.5px}
+.btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;padding:4px 8px}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:8px 24px 16px;background:var(--nav-bg);border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:10px 4px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.mobile-menu a.active{color:var(--brand);font-weight:700}
+
+/* ---------- 头图 ---------- */
+.cl-hero{position:relative;overflow:hidden;padding:60px 0 52px;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;animation:blob-drift 16s ease-in-out infinite}
+.blob-1{width:300px;height:300px;background:rgba(134,59,255,.3);top:-140px;left:-70px}
+.blob-2{width:280px;height:280px;background:rgba(91,124,250,.28);top:-120px;right:-60px;animation-delay:-5s}
+.blob-3{width:220px;height:220px;background:rgba(244,114,182,.18);bottom:-150px;left:45%;animation-delay:-9s}
+@keyframes blob-drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(24px,-18px) scale(1.08)}66%{transform:translate(-18px,14px) scale(.95)}}
+.cl-hero .wrap{position:relative;z-index:1}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;transition:color .2s,border-color .2s}
+.back-link:hover{color:var(--brand);border-color:var(--brand)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:3px;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:26px}
+.cl-title{font-size:42px;line-height:1.25;font-weight:900;letter-spacing:.5px;margin-top:6px}
+.cl-title .grad,.grad{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cl-sub{margin-top:12px;color:var(--muted);font-size:15.5px}
+.cl-sub a{color:var(--brand);font-weight:700;border-bottom:1px dashed rgba(134,59,255,.5)}
+.cl-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.cl-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 20px;box-shadow:var(--shadow);min-width:130px}
+.cl-stat .num{font-size:21px;font-weight:800;color:var(--brand)}
+.cl-stat .lbl{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+/* ---------- 工具条 ---------- */
+.cl-toolbar{position:sticky;top:64px;z-index:30;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.cl-toolbar-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+.search{flex:1;min-width:210px;height:42px;border:1px solid var(--line);border-radius:999px;background:var(--card);display:flex;align-items:center;gap:9px;padding:0 18px;font-size:14px}
+.search input{flex:1;min-width:0;border:none;outline:none;background:none;color:var(--text);font-size:14px}
+.search input::placeholder{color:var(--muted)}
+.refresh{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 18px;font-size:13.5px;cursor:pointer;transition:color .2s,border-color .2s}
+.refresh:hover{color:var(--brand);border-color:var(--brand)}
+.refresh:disabled{opacity:.6;cursor:default}
+.status{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+/* ---------- 时间轴 ---------- */
+.timeline{position:relative;max-width:880px;margin:0 auto;padding:44px 0 20px 54px}
+.timeline::before{content:"";position:absolute;left:18px;top:74px;bottom:40px;width:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2),transparent);opacity:.55}
+.ver{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-bottom:20px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,opacity .6s}
+.ver:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.ver::before{content:"";position:absolute;left:-44px;top:29px;width:14px;height:14px;border-radius:50%;background:var(--brand);border:3px solid var(--bg);box-shadow:0 0 0 4px rgba(134,59,255,.16)}
+.ver.latest::before{background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+.ver-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ver-no{font-size:22px;font-weight:900;letter-spacing:.3px;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver-date{font-size:13px;color:var(--muted)}
+.tag-latest{background:rgba(34,197,94,.13);color:#16a34a;border:1px solid rgba(34,197,94,.32);border-radius:999px;padding:2px 11px;font-size:12px;font-weight:800}
+.ver-file{margin-left:auto;font-size:11.5px;color:var(--muted);opacity:.65;font-family:ui-monospace,Consolas,monospace}
+.items{list-style:none;display:flex;flex-direction:column;gap:10px}
+.items li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.75}
+.items .idx{flex:none;min-width:24px;height:24px;border-radius:8px;background:var(--chip-bg);color:var(--brand);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.items .txt{word-break:break-word}
+.no-items{color:var(--muted);font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:70px 0 90px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.blob{animation:none}}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0 36px;text-align:center;margin-top:30px}
+.flogo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:18px;margin-bottom:8px}
+.flogo img{width:26px;height:25px}
+.tag{color:var(--muted);font-size:13.5px}
+.flinks{margin:18px 0;display:flex;justify-content:center;gap:26px;font-size:14px;flex-wrap:wrap}
+.flinks a{color:var(--muted);transition:color .2s}
+.flinks a:hover,.flinks a.active{color:var(--brand)}
+.cp{color:var(--muted);font-size:12.5px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,80px);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .35s;z-index:300;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 12px rgba(134,59,255,.7);border-radius:0 3px 3px 0;transition:width .1s linear}
+@media(max-width:960px){.nav-links{display:none}.menu-btn{display:block}.nav .nav-cta{display:none}.cl-title{font-size:34px}}
+@media(max-width:620px){.cl-hero{padding:42px 0 38px}.cl-title{font-size:28px}.cl-sub{font-size:14px}.cl-stat{min-width:calc(50% - 14px);flex:1}.status{width:100%}.timeline{padding-left:38px}.timeline::before{left:10px}.ver::before{left:-36px}.ver{padding:18px 17px;border-radius:15px}.ver-no{font-size:19px}.ver-file{display:none}.items li{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><img src="assets/favicon.svg" alt="百宝箱图标">百宝箱</a>
+    <div class="nav-spacer"></div>
+    <div class="nav-links">
+      <a href="index.html#intro">软件介绍</a>
+      <a href="index.html#features">功能特色</a>
+      <a href="index.html#tips">使用技巧</a>
+      <a href="index.html#download">下载</a>
+      <a href="changelog.html" class="active">更新记录</a>
+      <a href="index.html#community">交流反馈</a>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="index.html#download">⬇ 免费下载</a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#intro">软件介绍</a>
+    <a href="index.html#features">功能特色</a>
+    <a href="index.html#tips">使用技巧</a>
+    <a href="index.html#download">下载</a>
+    <a href="changelog.html" class="active">更新记录</a>
+    <a href="index.html#community">交流反馈</a>
+  </div>
+</nav>
+
+<!-- 头图 -->
+<header class="cl-hero" id="top">
+  <div class="hero-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+  <div class="wrap">
+    <a class="back-link" href="index.html">← 返回主页</a>
+    <span class="eyebrow">更新记录</span>
+    <h1 class="cl-title">每一次更新，<span class="grad">都清清楚楚</span></h1>
+    <p class="cl-sub">按版本倒序排列，最新在最上方。想回到介绍页？<a href="index.html">点这里 →</a></p>
+    <div class="cl-stats">
+      <div class="cl-stat"><div class="num" id="statCount">—</div><div class="lbl">历史版本</div></div>
+      <div class="cl-stat"><div class="num" id="statLatest">—</div><div class="lbl">当前最新</div></div>
+      <div class="cl-stat"><div class="num" id="statDate">—</div><div class="lbl">发布日期</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 工具条 -->
+<div class="cl-toolbar">
+  <div class="wrap cl-toolbar-inner">
+    <label class="search">🔍 <input id="q" type="search" placeholder="搜索版本号或更新内容…" autocomplete="off"></label>
+    <button class="refresh" id="refresh" type="button">🔄 检查新版本</button>
+    <span class="status" id="status">正在加载…</span>
+  </div>
+</div>
+
+<!-- 时间轴 -->
+<main class="wrap">
+  <div class="timeline" id="timeline"></div>
+  <div class="empty" id="empty" hidden>没有匹配的更新记录，换个关键词试试。</div>
+</main>
+
+<!-- 页脚 -->
+<footer>
+  <div class="wrap">
+    <div class="flogo"><img src="assets/favicon.svg" alt="">百宝箱</div>
+    <div class="tag">专注离线 · 尊重你的数据</div>
+    <div class="flinks">
+      <a href="index.html">返回主页</a>
+      <a href="index.html#download">软件下载</a>
+      <a href="https://gitee.com/zhuliangxuan/waypoint-data/releases" target="_blank" rel="noopener">Gitee 发布页</a>
+      <a href="index.html#community">QQ 交流群</a>
+    </div>
+    <div class="cp">© 2026 百宝箱 · 保留所有权利</div>
+  </div>
+</footer>
+<div class="toast" id="toast">已检查新版本</div>
+
+<!-- 内置基线数据：waypoint/更新说明 的 txt 快照；新版本只需拷贝 txt 到 versions/，页面自动发现 -->
+<script src="versions/snapshot.js"></script>
+<script>
+(function(){
+  var REPO='zhuliangxuan/zhuliangxuan.github.io';
+  var API_URL='https://api.github.com/repos/'+REPO+'/contents/versions?ref=master';
+  var base=(window.CHANGELOG_SNAPSHOT&&window.CHANGELOG_SNAPSHOT.versions)||[];
+  var extra=[],keyword='';
+  var tl=document.getElementById('timeline'),empty=document.getElementById('empty');
+  var statusEl=document.getElementById('status'),refreshBtn=document.getElementById('refresh');
+  var toast=document.getElementById('toast'),toastTimer;
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function vc(a,b){ // 版本降序
+    var pa=String(a).split('.'),pb=String(b).split('.');
+    for(var i=0;i<Math.max(pa.length,pb.length);i++){
+      var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
+      if(x!==y)return y-x;
+    }
+    return 0;
+  }
+  function fmt(iso){return iso?String(iso).slice(0,10).replace(/-/g,'.'):''}
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},1800);
+  }
+  function items(c){
+    var arr=[];
+    String(c||'').split(/\r?\n/).forEach(function(line){
+      line=line.trim();
+      if(!line)return;
+      var m=line.match(/^(\d+)\s*[.、)]\s*(.*)$/);
+      if(m)arr.push('<li><span class="idx">'+esc(m[1])+'</span><span class="txt">'+esc(m[2])+'</span></li>');
+      else arr.push('<li><span class="idx">•</span><span class="txt">'+esc(line)+'</span></li>');
+    });
+    return arr.length?'<ol class="items">'+arr.join('')+'</ol>':'<p class="no-items">该版本暂无更新说明。</p>';
+  }
+  function render(){
+    var seen={},all=[];
+    base.concat(extra).forEach(function(e){
+      if(!/^\d+(\.\d+)*$/.test(e.v)||seen[e.v])return;
+      seen[e.v]=1;all.push(e);
+    });
+    all.sort(function(a,b){return vc(a.v,b.v)});
+    document.getElementById('statCount').textContent=all.length;
+    document.getElementById('statLatest').textContent=all.length?'v'+all[0].v:'—';
+    document.getElementById('statDate').textContent=all.length?(fmt(all[0].d)||'—'):'—';
+    var kw=keyword.trim().toLowerCase();
+    var list=kw?all.filter(function(e){return (e.v+' '+e.c).toLowerCase().indexOf(kw)>=0}):all;
+    empty.hidden=list.length>0;
+    tl.innerHTML=list.map(function(e,i){
+      return '<article class="ver reveal'+(!kw&&i===0?' latest':'')+'" id="v'+esc(e.v)+'">'+
+        '<div class="ver-head">'+
+          '<span class="ver-no">v'+esc(e.v)+'</span>'+
+          (!kw&&i===0?'<span class="tag-latest">最新版本</span>':'')+
+          (e.d?'<time class="ver-date">'+esc(fmt(e.d))+'</time>':'')+
+          '<span class="ver-file">versions/'+esc(e.v)+'.txt</span>'+
+        '</div>'+items(e.c)+
+      '</article>';
+    }).join('');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+    },{threshold:.06});
+    tl.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }
+  function readText(name,item){
+    return fetch('versions/'+encodeURIComponent(name),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('local');return r.text()})
+      .catch(function(){
+        if(!item.download_url)throw new Error('remote');
+        return fetch(item.download_url,{cache:'no-store'}).then(function(r){
+          if(!r.ok)throw new Error('remote');return r.text();
+        });
+      });
+  }
+  function readDate(name){
+    var key='cl-date-'+name;
+    try{var cached=localStorage.getItem(key);if(cached)return Promise.resolve(cached)}catch(e){}
+    var url='https://api.github.com/repos/'+REPO+'/commits?path='+encodeURIComponent('versions/'+name)+'&per_page=1';
+    return fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      var c=d&&d[0]&&d[0].commit;
+      var iso=c?(c.author&&c.author.date||c.committer&&c.committer.date||''):'';
+      var day=iso?iso.slice(0,10):'';
+      try{if(day)localStorage.setItem(key,day)}catch(e){}
+      return day;
+    }).catch(function(){return ''});
+  }
+  function discover(){
+    statusEl.textContent='正在检查新版本…';
+    refreshBtn.disabled=true;
+    return fetch(API_URL,{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+    }).then(function(list){
+      if(!Array.isArray(list))throw new Error('bad response');
+      var known={};
+      base.concat(extra).forEach(function(e){known[e.v+'.txt']=1});
+      var files=list.filter(function(it){
+        return it.type==='file'&&/^\d+\.\d+\.\d+\.txt$/.test(it.name)&&!known[it.name];
+      });
+      if(!files.length){
+        statusEl.textContent='已是最新 · 共 '+base.concat(extra).length+' 个版本';
+        render();return;
+      }
+      return Promise.all(files.map(function(it){
+        return Promise.all([
+          readText(it.name,it).catch(function(){return ''}),
+          readDate(it.name)
+        ]).then(function(r){
+          extra.push({v:it.name.replace(/\.txt$/,''),d:r[1],c:r[0]});
+        });
+      })).then(function(){
+        statusEl.textContent='发现 '+files.length+' 个新版本';
+        render();showToast('发现 '+files.length+' 个新版本');
+      });
+    }).catch(function(){
+      statusEl.textContent='网络不可用 · 显示本地 '+base.length+' 条记录';
+      render();
+    }).then(function(){refreshBtn.disabled=false});
+  }
+
+  document.getElementById('q').addEventListener('input',function(e){keyword=e.target.value;render()});
+  refreshBtn.addEventListener('click',discover);
+  // 进度条
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var doc=document.documentElement,max=doc.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?Math.min(window.scrollY/max*100,100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  // 移动菜单
+  var mb=document.getElementById('menuBtn'),mm=document.getElementById('mobileMenu');
+  mb.addEventListener('click',function(){mm.classList.toggle('open')});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open')})});
+
+  render();
+  discover();
+})();
+</script>
+</body>
+</html>
