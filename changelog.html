@@ -90,10 +90,6 @@ img{max-width:100%;display:block}
 .search{flex:1;min-width:210px;height:42px;border:1px solid var(--line);border-radius:999px;background:var(--card);display:flex;align-items:center;gap:9px;padding:0 18px;font-size:14px}
 .search input{flex:1;min-width:0;border:none;outline:none;background:none;color:var(--text);font-size:14px}
 .search input::placeholder{color:var(--muted)}
-.refresh{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 18px;font-size:13.5px;cursor:pointer;transition:color .2s,border-color .2s}
-.refresh:hover{color:var(--brand);border-color:var(--brand)}
-.refresh:disabled{opacity:.6;cursor:default}
-.status{font-size:12.5px;color:var(--muted);white-space:nowrap}
 
 /* ---------- 版本列表侧栏 ---------- */
 .cl-layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:30px;align-items:start;max-width:1080px;margin:0 auto;padding-top:34px}
@@ -138,11 +134,9 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0
 .flinks a{color:var(--muted);transition:color .2s}
 .flinks a:hover,.flinks a.active{color:var(--brand)}
 .cp{color:var(--muted);font-size:12.5px;opacity:.85}
-.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,80px);background:var(--text);color:var(--bg);padding:10px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .35s;z-index:300;pointer-events:none}
-.toast.show{transform:translate(-50%,0);opacity:1}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 12px rgba(134,59,255,.7);border-radius:0 3px 3px 0;transition:width .1s linear}
 @media(max-width:960px){.nav-links{display:none}.menu-btn{display:block}.nav .nav-cta{display:none}.cl-title{font-size:34px}}
-@media(max-width:620px){.cl-hero{padding:42px 0 38px}.cl-title{font-size:28px}.cl-sub{font-size:14px}.cl-stat{min-width:calc(50% - 14px);flex:1}.status{width:100%}.cl-layout{grid-template-columns:104px minmax(0,1fr);gap:14px;padding-top:22px}.ver-nav{padding:10px 6px}.ver-nav h3{font-size:12px;padding:0 4px 8px}.ver-nav a{font-size:11.5px;padding:5px 6px}.ver-nav a .d{display:none}.timeline{padding-left:30px}.timeline::before{left:8px}.ver::before{left:-30px;width:12px;height:12px}.ver{padding:18px 15px;border-radius:15px}.ver-no{font-size:18px}.ver-file{display:none}.items li{font-size:13.5px}}
+@media(max-width:620px){.cl-hero{padding:42px 0 38px}.cl-title{font-size:28px}.cl-sub{font-size:14px}.cl-stat{min-width:calc(50% - 14px);flex:1}.cl-layout{grid-template-columns:104px minmax(0,1fr);gap:14px;padding-top:22px}.ver-nav{padding:10px 6px}.ver-nav h3{font-size:12px;padding:0 4px 8px}.ver-nav a{font-size:11.5px;padding:5px 6px}.ver-nav a .d{display:none}.timeline{padding-left:30px}.timeline::before{left:8px}.ver::before{left:-30px;width:12px;height:12px}.ver{padding:18px 15px;border-radius:15px}.ver-no{font-size:18px}.ver-file{display:none}.items li{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -194,8 +188,6 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0
 <div class="cl-toolbar">
   <div class="wrap cl-toolbar-inner">
     <label class="search">🔍 <input id="q" type="search" placeholder="搜索版本号或更新内容…" autocomplete="off"></label>
-    <button class="refresh" id="refresh" type="button">🔄 检查新版本</button>
-    <span class="status" id="status">正在加载…</span>
   </div>
 </div>
 
@@ -223,8 +215,6 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:42px 0
     <div class="cp">© 2026 百宝箱 · 保留所有权利</div>
   </div>
 </footer>
-<div class="toast" id="toast">已检查新版本</div>
-
 <!-- 内置基线数据：waypoint/更新说明 的 txt 快照；新版本只需拷贝 txt 到 versions/，页面自动发现 -->
 <script>
 /* 内置基线：早期版本同步自腾讯文档「百宝箱总览 / 百宝箱版本更新记录」，近期版本来自 waypoint/更新说明；新版本只需拷贝 txt 到 versions/，页面会通过 GitHub API 自动发现 */
@@ -238,8 +228,6 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
   var extra=[],keyword='',PAGE=5,shown=0,curList=[],io;
   var tl=document.getElementById('timeline'),empty=document.getElementById('empty');
   var navList=document.getElementById('verNavList'),loadMore=document.getElementById('loadMore');
-  var statusEl=document.getElementById('status'),refreshBtn=document.getElementById('refresh');
-  var toast=document.getElementById('toast'),toastTimer;
 
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -255,10 +243,6 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
     return 0;
   }
   function fmt(iso){return iso?String(iso).slice(0,10).replace(/-/g,'.'):''}
-  function showToast(msg){
-    toast.textContent=msg;toast.classList.add('show');
-    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},1800);
-  }
   function dateOf(c){
     var m=String(c||'').match(/^发布时间[：:]\s*(\d{4}-\d{2}-\d{2})/m);
     return m?m[1]:'';
@@ -278,7 +262,7 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
     return '<article class="ver reveal'+(i===0&&!keyword?' latest':'')+'" id="v'+esc(e.v)+'">'+
       '<div class="ver-head">'+
         '<span class="ver-no">v'+esc(e.v)+'</span>'+
-        (i===0&&!keyword?'<span class="tag-latest">最新版本</span>':'')+
+        (i===0&&!keyword?'<span class="tag-latest">新</span>':'')+
         (e.d?'<time class="ver-date">'+esc(fmt(e.d))+'</time>':'')+
         '<span class="ver-file">versions/'+esc(e.v)+'.txt</span>'+
       '</div>'+items(e.c)+
@@ -362,9 +346,8 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
         });
       });
   }
+  // 静默补齐 versions/ 里新增的 txt；不再提示「发现 N 个新版本」，只渲染完整列表
   function discover(){
-    statusEl.textContent='正在检查新版本…';
-    refreshBtn.disabled=true;
     return fetch(API_URL,{cache:'no-store'}).then(function(r){
       if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
     }).then(function(list){
@@ -374,26 +357,16 @@ window.CHANGELOG_SNAPSHOT = {"versions":[{"v":"0.5.28","d":"2026-12-16","c":"发
       var files=list.filter(function(it){
         return it.type==='file'&&/^\d+\.\d+\.\d+\.txt$/.test(it.name)&&!known[it.name];
       });
-      if(!files.length){
-        statusEl.textContent='已是最新 · 共 '+base.concat(extra).length+' 个版本';
-        render();return;
-      }
+      if(!files.length){render();return}
       return Promise.all(files.map(function(it){
         return readText(it.name,it).catch(function(){return ''}).then(function(c){
           extra.push({v:it.name.replace(/\.txt$/,''),d:dateOf(c),c:c});
         });
-      })).then(function(){
-        statusEl.textContent='发现 '+files.length+' 个新版本';
-        render();showToast('发现 '+files.length+' 个新版本');
-      });
-    }).catch(function(){
-      statusEl.textContent='网络不可用 · 显示本地 '+base.length+' 条记录';
-      render();
-    }).then(function(){refreshBtn.disabled=false});
+      })).then(render);
+    }).catch(function(){render()});
   }
 
   document.getElementById('q').addEventListener('input',function(e){keyword=e.target.value;render()});
-  refreshBtn.addEventListener('click',discover);
   // 进度条
   var bar=document.getElementById('progress');
   function onScroll(){
