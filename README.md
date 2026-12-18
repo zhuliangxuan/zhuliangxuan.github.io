@@ -9,6 +9,7 @@
 
 ```
 index.html            # 主页（样式与脚本全部内嵌）
+tools.html            # 全部工具总览页（分类 + 搜索 + 平台标识 + 悬浮介绍）
 changelog.html        # 更新记录页（按版本倒序展示）
 404.html              # 404 页（5 秒自动跳回首页）
 assets/
@@ -29,6 +30,7 @@ versions/
 | 版本号 / 下载链接 | 主页已从 `waypoint-data` 的 `update.json` 动态读取，一般无需手改 |
 | QQ 群二维码 | 替换 `assets/qq-group.jpg`（建议宽度 ≤700px、≤100KB） |
 | 公众号二维码 | 替换 `assets/gzh.jpg` |
+| 工具列表 / 分类 / 介绍 | 编辑 `tools.html` 内的 `DATA` 数组（来源：WayPoint `frontend/src/views/tools/registry.ts`；`p` 为 `wa`/`w`/`a` 平台标识） |
 | 介绍文案 / 功能 / 技巧 | 直接编辑 `index.html` 对应 section |
 
 改完 push 到 `master` 分支，GitHub Pages 会自动部署（无需 Actions workflow，仓库根目录已有 `.nojekyll`，静态文件原样发布）。通常 1～3 分钟生效；如看到旧页面，Ctrl+F5 强刷或地址后加 `?t=时间戳`。

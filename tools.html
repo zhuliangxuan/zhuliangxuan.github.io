@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部工具 — 百宝箱</title>
+<meta name="description" content="百宝箱全部工具总览：14 大类、100+ 款工具，按分类浏览、关键词搜索，查看每款工具支持的平台与功能介绍。">
+<meta name="keywords" content="百宝箱,工具列表,全部工具,工具箱,Windows,Android">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#863bff">
+<style>
+:root{
+  --brand:#863bff;--brand-2:#b44bff;--brand-3:#5b7cfa;
+  --grad:linear-gradient(135deg,#5b7cfa 0%,#863bff 55%,#b44bff 100%);
+  --bg:#f6f5fb;--bg-soft:#ffffff;--card:#ffffff;
+  --text:#1c1b29;--muted:#5f5d72;--line:rgba(28,27,41,.1);
+  --chip-bg:rgba(134,59,255,.08);
+  --shadow:0 10px 30px -12px rgba(60,35,150,.18);
+  --shadow-lg:0 24px 60px -20px rgba(60,35,150,.28);
+  --nav-bg:rgba(255,255,255,.82);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e0d16;--bg-soft:#151423;--card:#171627;
+    --text:#eceaf6;--muted:#a29fc0;--line:rgba(236,234,246,.12);
+    --chip-bg:rgba(180,75,255,.14);
+    --shadow:0 10px 30px -12px rgba(0,0,0,.5);
+    --shadow-lg:0 24px 60px -20px rgba(0,0,0,.6);
+    --nav-bg:rgba(14,13,22,.82);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--brand),var(--brand-2));border-radius:10px;border:2px solid var(--bg)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.5px;white-space:nowrap}
+.logo img{width:30px;height:29px}
+.nav-links{display:flex;gap:24px;font-size:14.5px;color:var(--muted)}
+.nav-links a{padding:6px 2px;position:relative;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--brand);font-weight:700}
+.nav-links a::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;border-radius:2px;background:var(--grad);transition:width .25s,left .25s}
+.nav-links a:hover::after,.nav-links a.active::after{left:0;width:100%}
+.nav-spacer{flex:1}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px 20px;border-radius:999px;font-size:14px;font-weight:600;
+  cursor:pointer;border:none;white-space:nowrap;transition:transform .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--grad);background-size:200% auto;color:#fff;box-shadow:0 8px 20px -8px rgba(134,59,255,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(134,59,255,.65)}
+.menu-btn{display:none;margin-left:auto;background:none;border:none;font-size:22px;color:var(--text);cursor:pointer;padding:6px}
+.mobile-menu{
+  display:none;flex-direction:column;padding:10px 24px 18px;gap:4px;
+  background:var(--nav-bg);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.mobile-menu a{padding:11px 6px;color:var(--text);font-size:15px;border-radius:8px}
+.mobile-menu a:hover{background:var(--chip-bg)}
+.mobile-menu.open{display:flex}
+
+/* ---------- 页头 ---------- */
+.page-head{position:relative;padding:112px 0 26px;overflow:hidden}
+.page-head::before{
+  content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-120px;top:-180px;
+  border-radius:50%;background:rgba(134,59,255,.2);filter:blur(90px);
+}
+.eyebrow{
+  display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:3px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.page-head h1{font-size:40px;line-height:1.2;font-weight:900;letter-spacing:.5px;margin:6px 0 8px}
+.page-head h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-head p{color:var(--muted);font-size:15px}
+.page-head .nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.page-head .nums span{
+  background:var(--chip-bg);border:1px solid rgba(134,59,255,.2);color:var(--brand);
+  border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;
+}
+
+/* ---------- 搜索栏（吸顶） ---------- */
+.searchbar{
+  position:sticky;top:64px;z-index:60;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.searchbar-in{padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.search-box{
+  flex:1 1 320px;position:relative;display:flex;align-items:center;
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+  padding:0 14px;height:44px;transition:border-color .2s,box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px var(--chip-bg)}
+.search-box svg{width:19px;height:19px;color:var(--muted);flex:none}
+.search-box input{
+  flex:1;min-width:0;background:transparent;border:none;outline:none;
+  color:var(--text);font-size:15px;padding:0 10px;
+}
+.search-box input::placeholder{color:var(--muted);opacity:.8}
+.clear-btn{
+  display:none;background:var(--chip-bg);color:var(--brand);border:none;
+  border-radius:50%;width:24px;height:24px;line-height:1;cursor:pointer;font-size:17px;
+}
+.clear-btn.show{display:block}
+.hot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hot .lbl{font-size:12.5px;color:var(--muted)}
+.hot button{
+  background:transparent;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;transition:all .2s;
+}
+.hot button:hover,.hot button.on{color:var(--brand);border-color:rgba(134,59,255,.45);background:var(--chip-bg)}
+.pf-filter{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.pf-filter button{
+  background:transparent;border:none;color:var(--muted);cursor:pointer;
+  border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;transition:all .2s;
+}
+.pf-filter button.on{background:var(--grad);color:#fff}
+.result{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.result b{color:var(--brand);font-weight:800}
+
+/* ---------- 主体：左侧分类 + 右侧卡片 ---------- */
+.layout{display:grid;grid-template-columns:224px 1fr;gap:30px;padding:28px 0 72px;align-items:start}
+.side{position:sticky;top:var(--sticky-top,146px)}
+.side-title{font-size:12px;color:var(--muted);letter-spacing:2px;font-weight:800;margin:0 0 10px 8px}
+.side-list{display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - var(--sticky-top,146px) - 44px);overflow:auto;padding-right:4px}
+.side-list button{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  background:transparent;border:none;border-radius:11px;padding:9px 11px;
+  color:var(--muted);font-size:14px;cursor:pointer;transition:all .18s;
+}
+.side-list button:hover{background:var(--chip-bg);color:var(--text)}
+.side-list button.on{background:var(--grad);color:#fff;font-weight:700;box-shadow:0 8px 18px -10px rgba(134,59,255,.7)}
+.side-list .ci{font-size:16px;width:20px;text-align:center;flex:none}
+.side-list .cn{margin-left:auto;font-size:11.5px;opacity:.8;font-variant-numeric:tabular-nums}
+
+.group{scroll-margin-top:calc(var(--sticky-top,146px) + 16px);margin-bottom:40px}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.group-head h2{font-size:19px;font-weight:800}
+.group-head .bar{height:3px;width:34px;border-radius:3px;background:var(--grad)}
+.group-head .cnt{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:13px}
+.tool{
+  position:relative;display:flex;align-items:center;gap:11px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:13px 13px;text-align:left;cursor:pointer;color:var(--text);
+  box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.tool:hover,.tool:focus-visible{
+  transform:translateY(-3px);border-color:rgba(134,59,255,.45);box-shadow:var(--shadow-lg);outline:none;
+}
+.tool.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--chip-bg)}
+.tool .ti{
+  width:40px;height:40px;flex:none;border-radius:11px;background:var(--chip-bg);
+  display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;
+}
+.tool .tn{font-size:14px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tool .thint{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.tool .tmain{min-width:0;flex:1}
+.tool .pfs{display:flex;gap:4px;align-items:center;flex:none;margin-left:auto}
+.pf{width:16px;height:16px;display:block}
+.pf.win{color:#4a8bf5}
+.pf.and{color:#3ddc84}
+.empty{
+  display:none;text-align:center;padding:70px 20px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:18px;background:var(--card);
+}
+.empty.show{display:block}
+.empty .em{font-size:40px;display:block;margin-bottom:10px}
+.empty button{margin-top:16px}
+
+/* ---------- 悬浮介绍 ---------- */
+.pop{
+  position:fixed;z-index:200;width:min(340px,calc(100vw - 24px));
+  background:var(--card);border:1px solid rgba(134,59,255,.35);border-radius:17px;
+  padding:18px 19px;box-shadow:var(--shadow-lg);display:none;
+  animation:pop-in .18s ease-out;
+}
+.pop.show{display:block}
+@keyframes pop-in{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.pop-h{display:flex;align-items:flex-start;gap:12px}
+.pop-ic{
+  width:46px;height:46px;flex:none;border-radius:13px;background:var(--chip-bg);
+  display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;
+}
+.pop-h .pt{flex:1;min-width:0}
+.pop-h h3{font-size:17px;font-weight:800;line-height:1.3}
+.pop-cat{font-size:12px;color:var(--brand);font-weight:700}
+.pop-x{
+  background:transparent;border:none;color:var(--muted);cursor:pointer;
+  font-size:21px;line-height:1;padding:0 2px;
+}
+.pop-x:hover{color:var(--text)}
+.pop-d{font-size:13.5px;color:var(--muted);margin:14px 0 13px;line-height:1.75}
+.pop-f{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--line);padding-top:11px;flex-wrap:wrap;
+}
+.pop-f .pf{width:17px;height:17px}
+.pop-pfs{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.pop-f code{font-size:11.5px;color:var(--muted);background:var(--chip-bg);padding:3px 9px;border-radius:999px}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0 32px;text-align:center}
+footer .flogo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;margin-bottom:8px}
+footer .flogo img{width:25px;height:24px}
+footer .flinks{margin:14px 0;display:flex;justify-content:center;gap:24px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+footer .flinks a:hover{color:var(--brand)}
+footer .cp{color:var(--muted);font-size:12px;opacity:.85}
+
+@media (max-width:960px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .layout{grid-template-columns:1fr;gap:14px}
+  /* 窄屏搜索区分三行，高度由 JS 实测写入 --sticky-top，分类条不会被盖住 */
+  .searchbar-in{padding:10px 24px;gap:9px}
+  .search-box{flex:1 1 100%}
+  .hot{order:2;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-width:0;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hot::-webkit-scrollbar{display:none}
+  .hot button{flex:none}
+  .pf-filter{order:3;flex:none}
+  .result{order:4;flex:none;margin-left:auto}
+  .side{
+    top:var(--sticky-top,190px);z-index:50;margin:0 -24px;padding:7px 24px 6px;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    box-shadow:0 8px 16px -14px rgba(60,35,150,.5);
+  }
+  .side-title{display:none}
+  .side-list{
+    flex-direction:row;align-items:center;gap:6px;max-height:none;
+    overflow-x:auto;overflow-y:hidden;padding:1px 2px 6px;cursor:grab;
+    scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+  }
+  .side-list::-webkit-scrollbar{height:5px}
+  .side-list::-webkit-scrollbar-thumb{background:rgba(134,59,255,.45);border-radius:9px}
+  .side-list.drag{cursor:grabbing;scroll-snap-type:none}
+  .side-list button{width:auto;white-space:nowrap;flex:none;scroll-snap-align:start;padding:7px 13px;border:1px solid var(--line);user-select:none}
+  .side-list button.on{border-color:transparent}
+  .side-list .cn{margin-left:4px}
+  .group{scroll-margin-top:calc(var(--sticky-top,190px) + var(--side-h,0px) + 12px)}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .nav-inner{padding:0 16px}
+  .page-head{padding:100px 0 22px}
+  .page-head h1{font-size:31px}
+  .searchbar-in{padding:9px 16px;gap:8px}
+  .hot .lbl{display:none}
+  .side{margin:0 -16px;padding:7px 16px 6px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tool{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .tool .tmain{width:100%}
+  .tool .pfs{position:absolute;top:12px;right:12px;margin:0}
+  .tool .tn{font-size:13px}
+  .tool .thint{display:none}
+  .pf-filter button{padding:5px 10px;font-size:12px}
+  .result{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 平台图标 sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pf-win" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M2.5 4.7 10.7 3.6v7.7H2.5V4.7Zm9.4-1.3L21.5 2v9.3h-9.6V3.4ZM2.5 12.7h8.2v7.7l-8.2-1.1v-6.6Zm9.4 0h9.6V22l-9.6-1.3v-8Z"/>
+  </symbol>
+  <symbol id="pf-and" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6.9 2.2 5.4 4.1a1 1 0 0 0 .2 1.4l1.3 1a8.6 8.6 0 0 1 10.2 0l1.3-1a1 1 0 0 0 .2-1.4l-1.5-1.9a1 1 0 0 0-1.4-.2l-1.1.8a10.3 10.3 0 0 0-6.2 0l-1.1-.8a1 1 0 0 0-1.4.2ZM7.5 7.9a1.4 1.4 0 0 0-1.4 1.4v7.2a1.4 1.4 0 0 0 1.4 1.4h1.1v3.1a1.4 1.4 0 0 0 2.8 0v-3.1h2.2v3.1a1.4 1.4 0 0 0 2.8 0v-3.1h1.1a1.4 1.4 0 0 0 1.4-1.4V9.3a1.4 1.4 0 0 0-1.4-1.4H7.5Zm1.2 3.1a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm6.6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= 导航 ================= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><img src="assets/favicon.svg" alt="百宝箱图标">百宝箱</a>
+    <div class="nav-spacer"></div>
+    <div class="nav-links">
+      <a href="index.html#intro">软件介绍</a>
+      <a href="tools.html" class="active">全部工具</a>
+      <a href="index.html#features">功能特色</a>
+      <a href="changelog.html">更新记录</a>
+      <a href="index.html#download">下载</a>
+    </div>
+    <a class="btn btn-primary" href="index.html#download">⬇ 免费下载</a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#intro">软件介绍</a>
+    <a href="tools.html">全部工具</a>
+    <a href="index.html#features">功能特色</a>
+    <a href="changelog.html">更新记录</a>
+    <a href="index.html#download">下载</a>
+  </div>
+</nav>
+
+<!-- ================= 页头 ================= -->
+<header class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">TOOL LIBRARY</span>
+    <h1>全部<span class="grad">工具列表</span></h1>
+    <p>按分类浏览、关键词快速定位；点击任意卡片查看工具介绍与支持平台。</p>
+    <div class="nums">
+      <span id="sumCats">14 个分类</span>
+      <span id="sumTools">100+ 款工具</span>
+      <span>🪟 Windows · 🤖 Android</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 搜索 ================= -->
+<div class="searchbar">
+  <div class="wrap searchbar-in">
+    <label class="search-box">
+      <svg aria-hidden="true"><use href="#ic-search"></use></svg>
+      <input id="q" type="search" placeholder="搜索工具名称、功能或关键词…" autocomplete="off" aria-label="搜索工具">
+      <button class="clear-btn" id="clearQ" type="button" aria-label="清空搜索">×</button>
+    </label>
+    <div class="hot" id="hot">
+      <span class="lbl">快捷搜索</span>
+      <button type="button" data-q="图片">图片</button>
+      <button type="button" data-q="转换">转换</button>
+      <button type="button" data-q="AI">AI</button>
+      <button type="button" data-q="教育">教育</button>
+      <button type="button" data-q="娱乐">娱乐</button>
+      <button type="button" data-q="计时">计时</button>
+    </div>
+    <div class="pf-filter" id="pfFilter">
+      <button type="button" data-pf="all" class="on">全部平台</button>
+      <button type="button" data-pf="w">Windows</button>
+      <button type="button" data-pf="a">安卓</button>
+    </div>
+    <div class="result" id="result">显示 <b>0</b> 款工具</div>
+  </div>
+</div>
+
+<!-- ================= 主体 ================= -->
+<main class="wrap layout">
+  <aside class="side">
+    <div class="side-title">工具分类</div>
+    <nav class="side-list" id="sideList"></nav>
+  </aside>
+
+  <div id="groups"></div>
+
+  <div class="empty" id="empty">
+    <span class="em">🔍</span>
+    <div>没有找到匹配的工具</div>
+    <p style="font-size:13px;margin-top:4px">换个关键词，或清除筛选条件试试。</p>
+    <button type="button" class="btn btn-primary" id="resetBtn">清除筛选</button>
+  </div>
+</main>
+
+<!-- ================= 悬浮介绍 ================= -->
+<div class="pop" id="pop" role="dialog" aria-label="工具介绍">
+  <div class="pop-h">
+    <div class="pop-ic" id="popIcon"></div>
+    <div class="pt"><h3 id="popName"></h3><span class="pop-cat" id="popCat"></span></div>
+    <button type="button" class="pop-x" id="popX" aria-label="关闭">×</button>
+  </div>
+  <p class="pop-d" id="popDesc"></p>
+  <div class="pop-f">
+    <div class="pop-pfs" id="popPfs"></div>
+    <code id="popKey"></code>
+  </div>
+</div>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap">
+    <div class="flogo"><img src="assets/favicon.svg" alt="">百宝箱</div>
+    <div class="flinks">
+      <a href="index.html">返回首页</a>
+      <a href="tools.html">全部工具</a>
+      <a href="changelog.html">更新记录</a>
+      <a href="index.html#download">软件下载</a>
+    </div>
+    <div class="cp">© 2026 百宝箱 · 保留所有权利</div>
+  </div>
+</footer>
+
+<script>
+/* 工具数据来源：WayPoint frontend/src/views/tools/registry.ts
+   p: wa=Windows+Android, w=仅 Windows, a=仅 Android */
+var DATA = [
+{k:'education',n:'🎓 教育工具',t:[
+['幼儿教育','🧒','preschool-edu','wa','面向学龄前的启蒙内容，涵盖认知、数与图形等互动练习，发音依赖客户端离线语音资源。'],
+['小学教育','📚','primary-edu','wa','小学语文、数学等同步练习与互动课程，按年级组织，适合课后巩固。'],
+['英汉词典','📚','ecdict','wa','基于 ECDICT 离线词库的英汉查询，不联网也能查单词、看释义。'],
+['通用翻译','🌐','translator','wa','中英互译，复用端侧 Bergamot 模型；模型未安装时会引导到外部资源页获取。'],
+['数学工具','🧮','calculator','wa','常用数学计算与练习，满足日常学习和教学场景。'],
+['语文工具','📖','chinese','wa','字词、拼音与语文学习辅助，适合识字与朗读练习。'],
+['英语启蒙','🇬🇧','english','wa','英语字母、单词与听说启蒙练习，从零起步学英语。'],
+['古诗词背诵','📜','poetry','wa','经典古诗词诵读与背诵练习，按篇目循序渐进。'],
+['地理认知','🌏','geography','wa','地图与地理常识互动认知，认识世界与国家地区。'],
+['积木编程','🧩','scratch','wa','图形化积木式编程入门，拖拽积木理解程序逻辑。'],
+['我爱画画','🎨','drawing','wa','简笔画临摹工具，内置 300+ 模板并支持海量在线模板与自定义导入。'],
+['我爱音乐','🎵','music','wa','音乐节奏与识谱启蒙互动，培养孩子的音乐兴趣。'],
+['时钟认识','🕐','clock','wa','教孩子认识钟表和时间的互动工具，支持指针与数字对照。']
+]},
+{k:'entertainment',n:'🎮 娱乐工具',t:[
+['拼图','🧩','puzzle','wa','7 档难度拖拽拼图，支持右键显编号、画面平移、实时小图与参考图隐藏。'],
+['扫雷','💣','minesweeper','wa','经典扫雷：模式切换替代长按、首点保护、四档难度。'],
+['推箱子','📦','sokoban','wa','关卡经可解性校验，支持无限撤销与进度自动保存。'],
+['五子棋','⚫','gomoku','wa','人机对弈三档难度，最低档保证会输，适合孩子练手。'],
+['飞行棋','🎲','ludo','wa','支持 1~4 人、每队 4 架飞机、5 种皮肤与逐格动画。'],
+['俄罗斯方块','🧱','tetris','wa','Canvas 绘制，10 种模式、4 档难度、6 套主题，键盘 / 触屏 / 屏幕按键三套输入，纯离线。'],
+['抓娃娃机','🎰','claw-machine','wa','抓取动物卡与水果卡，积分可在快乐超市兑换超市币。'],
+['水族馆','🐠','aquarium','wa','互动水族馆场景，观赏与投喂各种水生生物。'],
+['交通馆','🚗','transport','wa','交通主题互动场景，认识车辆与交通规则。'],
+['船舶馆','🚢','ships','wa','6 种舰船与 3 种舰载机互动展示，含航母起降、垂发导弹与潜艇潜航。'],
+['动物园','🦁','zoo','wa','动物主题互动馆，认识各种动物及其习性。'],
+['快乐超市','🏪','supermarket','wa','用娃娃机积分兑换超市币，三层楼场景拖拽购物。'],
+['我的基地','🏡','my-base','wa','把超市商品摆进厨房、客厅、卧室与阳台，还有 SVG 虚拟角色换装。'],
+['趣味迷宫','🌀','maze','wa','走线解谜小游戏，锻炼观察力与方向感。']
+]},
+{k:'ai',n:'🤖 AI 工具',t:[
+['AI 生图','🎨','ai-image','wa','调用 OpenAI 兼容的图像生成接口创作图片，支持提示词优化；需先在设置中配置大模型。'],
+['物品识别','🎯','object-detect','wa','拍照或选图后由大模型识别画面中的物品，同样依赖已配置的大模型。']
+]},
+{k:'time',n:'⏰ 时间相关',t:[
+['通用计时器','⏲️','timer','wa','倒计时 / 正计时 / 随机倒计时 / 间隔循环，支持多实例，切换工具页也不停表。'],
+['Cron 表达式','📆','cron','wa','解析与生成 Cron 表达式，方便配置定时任务。'],
+['时间戳转换','⏱️','timestamp','wa','Unix 时间戳与日期时间互转，支持秒 / 毫秒。'],
+['时区转换','🕐','timezone','wa','多时区时间对照换算，安排跨地区日程更方便。']
+]},
+{k:'text',n:'📝 文本处理',t:[
+['Base64 编解码','🔐','base64','wa','文本 Base64 编码与解码，常用编码场景一步完成。'],
+['JSON 工具箱','📋','jsonfmt','wa','JSON 格式化、校验、压缩与字段查询，开发调试常用。'],
+['Markdown 编辑器','📝','markdown','wa','Markdown 写作与实时预览，支持常见扩展语法。'],
+['编码检测/转换','🔤','encoding','wa','自动识别文本编码，并在 UTF-8 / GBK 等编码间转换。'],
+['文本比对','📊','textdiff','wa','两段文本逐行或逐字对比，高亮新增、删除与修改。'],
+['字数统计','📊','textstats','wa','实时统计字符、中文字、单词与行数，全部本地计算不上传。']
+]},
+{k:'dev',n:'🛠️ 开发工具',t:[
+['HTTP 请求调试','🌐','http-debug','wa','构造并发送 HTTP 请求，查看状态码、响应头与响应体。'],
+['RSA 密钥生成','🔑','rsa-keygen','wa','生成 RSA 公私钥对，便于接口签名与加密调试。'],
+['证书查看','📜','cert-viewer','wa','粘贴 PEM 证书即可解析主体、颁发者、有效期与扩展字段。'],
+['SSL 在线检测','🔒','ssl-check','wa','查询域名证书链、有效期与配置问题。'],
+['依赖查询','📦','maven-search','wa','搜索 Maven 中央仓库坐标与版本信息。'],
+['目录与文件比对','📂','dir-file-compare','wa','目录比对与文件比对双入口，支持压缩包与压缩包、文本与文本对比。'],
+['UUID 生成','🆔','uuid','wa','批量生成 UUID，可自定义格式与数量。'],
+['HTML 编码/解码','🔤','html-encode','wa','HTML 实体转义与反转义，避免特殊字符被误解析。'],
+['URL 编码/解码','🔗','url-encode','wa','URL 与查询参数编解码，处理中文与特殊符号。'],
+['格式转换','🔁','fmt-convert','wa','Properties 与 YAML 等配置格式自动识别方向并互转。'],
+['加密计算','🔐','crypto','wa','常见对称加密、哈希与摘要算法计算。'],
+['密码生成器','🔐','password','wa','按长度与字符规则生成强随机密码。'],
+['JWT 解码','🔑','jwt','wa','解析 JWT 头部与载荷，查看声明内容。'],
+['正则测试','🔍','regex','wa','正则表达式实时匹配、高亮与替换测试。'],
+['UserAgent 解析','🔍','ua-parser','wa','解析 UA 字符串中的浏览器、操作系统与设备信息。'],
+['CSS 可视化生成','🎨','css-designer','wa','可视化调整样式参数并生成对应 CSS 代码。'],
+['代码压缩/混淆','🗜️','code-minify','wa','压缩与混淆 JavaScript、CSS、HTML 代码。'],
+['项目管理','🌿','git-mgr','w','Git 工作台：仓库管理、提交与分支可视化（仅桌面端提供）。'],
+['运维平台','🖥️','ops-platform','wa','服务器 / 数据库 / 密钥 / 报警 / 本地进程的统一运维工作台。'],
+['HOSTS 管理','📝','hosts','w','编辑系统 hosts 文件，需要写入系统目录权限（仅桌面端提供）。']
+]},
+{k:'image',n:'🖼️ 图片工具',t:[
+['Base64 转换','🖼️','img-b64','wa','图片文件与 Base64 字符串互转，方便嵌入与传输。'],
+['压缩/格式转换','🗜️','img-compress','wa','图片压缩与常见格式互转，可控制质量与尺寸。'],
+['裁剪/旋转','✂️','img-crop','wa','按区域裁剪、旋转与翻转图片。'],
+['图片拼接','🧩','img-stitch','wa','多张图片拼成长图或九宫格，可调整间距与布局。'],
+['批量处理','🗂️','img-batch','wa','批量缩放、压缩、格式转换与重命名图片。'],
+['打码/隐私清理','🔒','img-privacy','wa','局部涂抹打码，并清除 EXIF 等隐私元数据。'],
+['证件照制作','🪪','id-photo','wa','按证件规格裁剪、换底色并导出标准证件照。'],
+['加水印/去水印','💧','watermark','wa','添加文字或图片水印，也可处理已有水印。'],
+['GIF 制作','🎞️','gif-maker','wa','由多张图片或视频片段合成 GIF 动图。'],
+['颜色工具','🎨','color','wa','取色、配色与 HEX / RGB / HSL 色值互转。'],
+['二维码生成','📱','qrcode','wa','生成文本或链接二维码，支持自定义颜色与样式。'],
+['二维码/条形码解析','📷','qr-decode','wa','从图片中识别二维码与条形码内容。']
+]},
+{k:'media',n:'🎬 音视频工具',t:[
+['格式转换/压缩','🎬','media-convert','w','基于 ffmpeg 引擎的视频格式转换与压缩（仅桌面端，引擎按需下载）。'],
+['音视频分离','🎚️','media-split','w','提取音轨或视频轨，便于剪辑与配音（仅桌面端）。'],
+['屏幕录制','⏺️','media-record','w','录制屏幕画面与系统声音（仅桌面端）。'],
+['通用播放器','▶️','universal-player','wa','本地视频 / 音频 / 图片与远程直播源播放，支持虚拟播放列表，不依赖 ffmpeg。'],
+['网络电台','📻','radio','wa','播放网络电台流，支持自添加与 M3U 导入导出；不是 FM 收音机。'],
+['网络电视','📺','iptv','wa','IPTV 直播频道，自行添加公开 M3U 源即可观看，应用不内置频道。'],
+['视频点播','🎞️','vod','wa','通过苹果 CMS 采集接口检索影片并断点续播，无内置内容源。'],
+['音频点播','🎵','audio','wa','RSS 播客 / 有声书与 iTunes 发现，订阅源由用户自行添加。'],
+['RSS 订阅','📰','rss-reader','wa','完全手动订阅 RSS，主动探测更新，支持文章 / 音频 / 视频 / 图集阅读。'],
+['电子书','📚','ebook','wa','EPUB / TXT / MD / 漫画本地书库与 OPDS，支持导入书源，不内置任何书籍内容。']
+]},
+{k:'web',n:'🌐 网站工具',t:[
+['网络工具','🌐','speed-test','wa','集合网络测速、IP 查询、DNS 解析、Whois 查询、网站监控与子网计算。'],
+['HTTP 状态码速查','📋','http-status','wa','常见 HTTP 状态码含义速查，排查接口问题更快捷。'],
+['万能下载器','⬇️','download-manager','wa','HTTP/HTTPS 分片下载与 BT / 磁力任务管理。']
+]},
+{k:'db',n:'🗄️ 数据库工具',t:[
+['SQL 格式化','🗄️','sql','wa','SQL 语句美化与压缩，支持常见数据库方言。']
+]},
+{k:'office',n:'📋 办公工具',t:[
+['传输文件','📤','file-transfer','wa','快捷跳转到设置中的数据传输页，跨设备互传文件。'],
+['投屏','📺','screen-mirror','wa','快捷跳转到设置中的投屏页，把画面投到大屏。'],
+['笔记本','📒','notepad','wa','轻量本地笔记与待办记录，数据只保存在本机。'],
+['流程图','📊','flowchart','wa','绘制流程图与示意图，梳理业务流程。'],
+['番茄钟','🍅','pomodoro','wa','番茄工作法计时，专注与休息节奏管理。'],
+['日期计算器','📅','date-calc','wa','计算日期间隔、推算前后日期与工作日。'],
+['单位换算器','📐','unit-convert','wa','长度、重量、面积、温度等常用单位换算。'],
+['身份证解析','🪪','idcard','wa','解析身份证号码中的地区、出生日期与校验位。'],
+['文件预览器','📁','spreadsheet','wa','本地文件表格与文档预览，覆盖 200+ 文件格式，资源按需获取后完全离线。'],
+['批量重命名','📝','batch-rename','wa','按序号、替换、前缀后缀等规则批量重命名文件。'],
+['看板','📋','kanban','wa','看板式任务管理，拖动卡片推进任务状态。'],
+['白板','🖊️','whiteboard','wa','基于 Excalidraw 的无限白板，支持完整白板元素。'],
+['格式转换器','🔁','office-convert','w','Office 文档格式互转（仅桌面端）。'],
+['PDF 工具箱','📄','pdf-tools','w','PDF 合并、拆分、压缩等常用操作（仅桌面端）。'],
+['剪贴板历史','📋','clipboard','wa','本地保存剪贴板历史，快速找回与粘贴之前复制的内容。'],
+['文件加密','🔐','file-encrypt','wa','给本地文件加密保存，保护私密资料。'],
+['压缩解压','🗜️','compress','wa','zip / tar / gz / bz2 / xz / zst 压缩解压，支持 zip 密码；不支持 7z / rar。'],
+['内容搜索','🔍','content-search','wa','按文件名与内容全文检索本地磁盘，安卓端支持授权目录。']
+]},
+{k:'life',n:'🌱 生活工具',t:[
+['通知提醒','🔔','alarm','wa','按绝对时刻或每天 / 周末 / 工作日 / 每周 / 间隔重复设置本地通知。'],
+['健康指标计算','💪','bmi-calc','wa','BMI 等健康指标计算与参考范围提示。'],
+['儿童生长曲线','📈','growth-chart','wa','记录身高体重并对照标准生长曲线，跟踪孩子成长。'],
+['简易记账','📒','ledger','wa','日常收支记录与统计，数据保存在本机。'],
+['家族族谱','🏠','family-tree','wa','记录家族成员关系并绘制族谱图。'],
+['抽奖工具','🎰','lottery','wa','导入名单进行随机抽奖，支持去重与结果记录。'],
+['纪念日','🎂','anniversary','wa','重要日子倒计时与周期提醒。'],
+['农历日历','🌙','lunar','wa','农历与公历互查，查看节气与节日。'],
+['菜谱收藏','🥘','recipe','wa','整理与收藏菜谱资料，做饭时随手查阅。'],
+['天气','🌤️','weather','wa','多城市天气关注，中国天气网为主源、Open-Meteo 兜底。']
+]},
+{k:'measure',n:'📏 测量工具',t:[
+['测量工具','📏','measure','wa','集合尺子、水平仪、指南针、量角器与分贝仪等常用测量功能。']
+]},
+{k:'system',n:'🧰 系统工具',t:[
+['资源管理器','🗂️','resource-manager','wa','多标签文件浏览、目录树、快捷目录与搜索；两端均支持新建文件/文件夹、重命名、删除和属性查看。Windows 删除进回收站，安卓直接删除（不可恢复，需「所有文件访问权限」）；复制/移动仅桌面端提供。'],
+['磁盘瘦身','🧹','system-tools','w','扫描并清理磁盘垃圾文件，释放空间（仅 Windows）。'],
+['NFC 工具','📡','nfc','a','读写 NDEF 标签并管理卡片库，仅安卓端提供（桌面无 NFC 适配）。']
+]}
+];
+
+/* ---------- 工具函数 ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pfSvg(kind){
+  return '<svg class="pf '+kind+'" aria-hidden="true"><use href="#pf-'+(kind==='win'?'win':'and')+'"></use></svg>';
+}
+function pfHtml(p){
+  var s='';
+  if(p.indexOf('w')>=0)s+='<span title="支持 Windows">'+pfSvg('win')+'</span>';
+  if(p.indexOf('a')>=0)s+='<span title="支持 Android">'+pfSvg('and')+'</span>';
+  return s;
+}
+function pfText(p){
+  var a=[];
+  if(p.indexOf('w')>=0)a.push('Windows');
+  if(p.indexOf('a')>=0)a.push('Android');
+  return a.join(' + ');
+}
+
+/* ---------- 渲染 ---------- */
+var sideList=document.getElementById('sideList'),groups=document.getElementById('groups');
+var totalTools=0,cells=[],groupsEls=[];
+document.getElementById('sumCats').textContent=DATA.length+' 个分类';
+DATA.forEach(function(cat,ci){
+  totalTools+=cat.t.length;
+  var sb=document.createElement('button');
+  sb.type='button';sb.dataset.cat=cat.k;
+  sb.innerHTML='<span class="ci">'+cat.n.split(' ')[0]+'</span><span>'+esc(cat.n.split(' ').slice(1).join(' '))+'</span><span class="cn">'+cat.t.length+'</span>';
+  sb.addEventListener('click',function(){
+    var on=sb.classList.contains('on');
+    setCat(on?'all':cat.k);
+    if(!on){var g=groupsEls[ci];if(g&&g.style.display!=='none')g.scrollIntoView({behavior:'smooth',block:'start',inline:'nearest'})}
+  });
+  sideList.appendChild(sb);
+
+  var sec=document.createElement('section');
+  sec.className='group';sec.id='cat-'+cat.k;
+  var head=document.createElement('div');
+  head.className='group-head';
+  head.innerHTML='<span class="bar"></span><h2>'+esc(cat.n)+'</h2><span class="cnt">'+cat.t.length+' 款</span>';
+  var grid=document.createElement('div');grid.className='grid';
+  sec.appendChild(head);sec.appendChild(grid);groups.appendChild(sec);
+  groupsEls.push(sec);
+
+  cat.t.forEach(function(t,ti){
+    var b=document.createElement('button');
+    b.type='button';b.className='tool';b.title='点击查看详情';
+    b.innerHTML='<span class="ti">'+t[1]+'</span><span class="tmain"><span class="tn">'+esc(t[0])+'</span><span class="thint">点击查看介绍</span></span><span class="pfs">'+pfHtml(t[3])+'</span>';
+    b._tool={name:t[0],icon:t[1],key:t[2],p:t[3],desc:t[4],cat:cat.n};
+    grid.appendChild(b);
+    cells.push({el:b,cat:cat.k,data:t});
+  });
+});
+document.getElementById('sumTools').textContent=totalTools+' 款工具';
+
+/* ---------- 吸顶高度实测（窄屏搜索栏会换行） ---------- */
+var sideEl=document.querySelector('.side'),searchEl=document.querySelector('.searchbar'),navEl=document.querySelector('.nav');
+function updateSticky(){
+  var top=navEl.offsetHeight+searchEl.offsetHeight+6;
+  document.documentElement.style.setProperty('--sticky-top',top+'px');
+  document.documentElement.style.setProperty('--side-h',sideEl.offsetHeight+'px');
+}
+updateSticky();
+window.addEventListener('resize',updateSticky);
+
+/* ---------- 筛选 ---------- */
+var qEl=document.getElementById('q'),clearQ=document.getElementById('clearQ');
+var state={q:'',pf:'all',cat:'all'};
+function setCat(k){
+  state.cat=k;
+  sideList.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.cat===k)});
+  apply();
+  syncActiveByScroll();
+}
+function apply(){
+  var q=state.q.trim().toLowerCase(),shown=0;
+  var catCount={};
+  cells.forEach(function(c){
+    var t=c.data,catName=DATA.filter(function(x){return x.k===c.cat})[0].n;
+    var hay=(t[0]+' '+t[2]+' '+t[4]+' '+catName).toLowerCase();
+    var okQ=!q||hay.indexOf(q)>=0;
+    var okPf=state.pf==='all'||t[3].indexOf(state.pf)>=0;
+    var okCat=state.cat==='all'||state.cat===c.cat;
+    var show=okQ&&okPf&&okCat;
+    c.el.style.display=show?'':'none';
+    if(show){shown++;catCount[c.cat]=(catCount[c.cat]||0)+1}
+  });
+  groupsEls.forEach(function(g,i){
+    var cat=DATA[i].k;
+    var visible=(state.cat==='all'||state.cat===cat)&&(catCount[cat]||0)>0;
+    g.style.display=visible?'':'none';
+    var cnt=g.querySelector('.cnt');
+    if(cnt)cnt.textContent=(catCount[cat]||0)+' 款';
+  });
+  sideList.querySelectorAll('button').forEach(function(b){
+    var n=b.querySelector('.cn');
+    var q2=q,pf=state.pf;
+    var num=0;
+    cells.forEach(function(c){
+      if(c.cat!==b.dataset.cat)return;
+      var catName=DATA.filter(function(x){return x.k===c.cat})[0].n;
+      var hay=(c.data[0]+' '+c.data[2]+' '+c.data[4]+' '+catName).toLowerCase();
+      if((!q2||hay.indexOf(q2)>=0)&&(pf==='all'||c.data[3].indexOf(pf)>=0))num++;
+    });
+    n.textContent=num;
+  });
+  document.getElementById('result').innerHTML='显示 <b>'+shown+'</b> 款工具';
+  document.getElementById('empty').classList.toggle('show',shown===0);
+  clearQ.classList.toggle('show',!!q);
+  document.getElementById('hot').querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.q===q)});
+  updateSticky();
+  closePop();
+}
+qEl.addEventListener('input',function(){state.q=qEl.value;apply()});
+qEl.addEventListener('keydown',function(e){if(e.key==='Escape'){qEl.value='';state.q='';apply();qEl.blur()}});
+clearQ.addEventListener('click',function(){qEl.value='';state.q='';apply();qEl.focus()});
+document.getElementById('hot').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-q]');if(!b)return;
+  state.q=(state.q===b.dataset.q)?'':b.dataset.q;
+  qEl.value=state.q;apply();qEl.focus();
+});
+document.getElementById('pfFilter').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-pf]');if(!b)return;
+  state.pf=b.dataset.pf;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  apply();
+});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  state.q='';state.pf='all';state.cat='all';qEl.value='';
+  document.getElementById('pfFilter').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.pf==='all')});
+  sideList.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
+  apply();
+});
+
+/* ---------- 悬浮介绍 ---------- */
+var pop=document.getElementById('pop'),current=null;
+function fillPop(t){
+  document.getElementById('popIcon').textContent=t.icon;
+  document.getElementById('popName').textContent=t.name;
+  document.getElementById('popCat').textContent=t.cat;
+  document.getElementById('popDesc').textContent=t.desc;
+  document.getElementById('popPfs').innerHTML=pfHtml(t.p)+'<span>'+pfText(t.p)+'</span>';
+  document.getElementById('popKey').textContent=t.key;
+}
+function placePop(){
+  if(!current)return;
+  var r=current.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,gap=10;
+  var left=Math.max(12,Math.min(r.left+r.width/2-w/2,window.innerWidth-w-12));
+  var top=r.bottom+gap;
+  if(top+h>window.innerHeight-12)top=r.top-h-gap;
+  if(top<12)top=Math.max(12,(window.innerHeight-h)/2);
+  pop.style.left=Math.round(left)+'px';
+  pop.style.top=Math.round(top)+'px';
+}
+function closePop(){
+  if(current)current.classList.remove('on');
+  current=null;pop.classList.remove('show');
+}
+groups.addEventListener('click',function(e){
+  var card=e.target.closest('.tool');
+  if(!card)return;
+  if(current===card){closePop();return}
+  if(current)current.classList.remove('on');
+  current=card;card.classList.add('on');
+  fillPop(card._tool);pop.classList.add('show');placePop();
+});
+document.getElementById('popX').addEventListener('click',closePop);
+pop.addEventListener('click',function(e){e.stopPropagation()});
+document.addEventListener('click',function(e){if(current&&!e.target.closest('.tool'))closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+window.addEventListener('scroll',placePop,{passive:true});
+window.addEventListener('resize',placePop);
+
+/* ---------- 分类条：滚动高亮 + 窄屏自动滑入可见区域 ---------- */
+function syncActiveByScroll(){
+  if(state.cat!=='all')return;
+  var css=getComputedStyle(document.documentElement);
+  var top=parseFloat(css.getPropertyValue('--sticky-top'))||146;
+  var extra=window.innerWidth<=960?(parseFloat(css.getPropertyValue('--side-h'))||0)+12:16;
+  var limit=top+extra+8,active='';
+  for(var i=0;i<groupsEls.length;i++){
+    var g=groupsEls[i];
+    if(g.style.display==='none')continue;
+    if(g.getBoundingClientRect().top<=limit)active=DATA[i].k;else break;
+  }
+  if(!active)active=DATA[0].k;
+  sideList.querySelectorAll('button').forEach(function(b){
+    var on=b.dataset.cat===active;
+    if(on!==b.classList.contains('on')){
+      b.classList.toggle('on',on);
+      if(on&&window.innerWidth<=960)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    }
+  });
+}
+window.addEventListener('scroll',syncActiveByScroll,{passive:true});
+
+/* ---------- 窄屏分类条：鼠标拖拽滚动（触屏走原生滑动） ---------- */
+var drag={on:false,x:0,left:0,moved:false};
+sideList.addEventListener('pointerdown',function(e){
+  if(window.innerWidth>960||e.pointerType==='touch')return;
+  drag.on=true;drag.x=e.clientX;drag.left=sideList.scrollLeft;drag.moved=false;
+  sideList.classList.add('drag');
+  try{sideList.setPointerCapture(e.pointerId)}catch(err){}
+});
+sideList.addEventListener('pointermove',function(e){
+  if(!drag.on)return;
+  var dx=e.clientX-drag.x;
+  if(Math.abs(dx)>4)drag.moved=true;
+  sideList.scrollLeft=drag.left-dx;
+});
+sideList.addEventListener('pointerup',function(){
+  if(!drag.on)return;
+  drag.on=false;sideList.classList.remove('drag');
+  setTimeout(function(){drag.moved=false},80);
+});
+sideList.addEventListener('pointercancel',function(){
+  drag.on=false;drag.moved=false;sideList.classList.remove('drag');
+});
+sideList.addEventListener('click',function(e){
+  if(drag.moved){e.preventDefault();e.stopPropagation()}
+},true);
+
+/* ---------- 移动菜单 ---------- */
+var menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',function(){mobileMenu.classList.toggle('open')});
+mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileMenu.classList.remove('open')})});
+
+/* ---------- 快捷键：/ 聚焦搜索 ---------- */
+document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&document.activeElement!==qEl){e.preventDefault();qEl.focus()}
+});
+apply();
+syncActiveByScroll();
+</script>
+</body>
+</html>
