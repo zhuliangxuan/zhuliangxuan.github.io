@@ -3,7 +3,7 @@
 这是 [百宝箱](https://gitee.com/zhuliangxuan/waypoint-data/releases) 的官方介绍主页，托管于 GitHub Pages：
 <https://zhuliangxuan.github.io/>
 
-纯静态 HTML，无任何构建步骤 / 外部依赖，国内访问无压力。
+纯静态 HTML，站点运行无任何构建步骤 / 外部依赖，国内访问无压力。`scripts/` 里的 Python 脚本仅发版同步版本数据时用，不影响站点运行。
 
 ## 目录结构
 
@@ -17,16 +17,18 @@ assets/
 ├── qq-group.jpg      # QQ 群「百宝箱反馈群」二维码（群号 1079520872）
 └── gzh.jpg           # 公众号「阿哲君极客世界」二维码
 versions/
-├── 0.5.28.txt        # 一版一文件：文件名 = 版本号
-├── ...               # 共 57 个版本（0.4.0 ~ 0.5.28）
+├── 0.5.30.txt        # 一版一文件：文件名 = 版本号
+├── ...               # 共 59 个版本（0.4.0 ~ 0.5.30）
 └── 0.4.0.txt         # txt 首行「发布时间：YYYY-MM-DD」，其后为逐条更新说明
+scripts/
+└── sync_changelog.py # 发版时用：把 versions/*.txt 重建为 changelog.html 的内嵌快照
 ```
 
 ## 如何更新
 
 | 要改什么 | 改哪里 |
 |---|---|
-| 新增版本更新记录 | 拷一个 `<版本>.txt` 进 `versions/`，**首行写 `发布时间：YYYY-MM-DD`**，其余每行一条更新；页面通过 GitHub API 自动发现并从首行读日期，不改任何 HTML。未发版的版本不要拷入 |
+| 新增版本更新记录 | ① 拷 `<版本>.txt` 进 `versions/`（**首行 `发布时间：YYYY-MM-DD`**，其余每行一条更新）；② 跑 `python scripts/sync_changelog.py` 重建 `changelog.html` 的内嵌快照；③ 一起提交推送。未发版的版本不要拷入。内嵌快照保证首屏一次显示到位、离线可用；不跑脚本页面仍会通过 GitHub API 异步补新版本，但会先显示旧版再刷新一次 |
 | 版本号 / 下载链接 | 主页已从 `waypoint-data` 的 `update.json` 动态读取，一般无需手改 |
 | QQ 群二维码 | 替换 `assets/qq-group.jpg`（建议宽度 ≤700px、≤100KB） |
 | 公众号二维码 | 替换 `assets/gzh.jpg` |
