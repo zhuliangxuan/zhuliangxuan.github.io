@@ -28,7 +28,7 @@ scripts/
 
 | 要改什么 | 改哪里 |
 |---|---|
-| 新增版本更新记录 | ① 拷 `<版本>.txt` 进 `versions/`（**首行 `发布时间：YYYY-MM-DD`**，其余每行一条更新）；② 跑 `python scripts/sync_changelog.py` 重建 `changelog.html` 的内嵌快照；③ 一起提交推送。未发版的版本不要拷入。内嵌快照保证首屏一次显示到位、离线可用；不跑脚本页面仍会通过 GitHub API 异步补新版本，但会先显示旧版再刷新一次 |
+| 新增版本更新记录 | ① 拷 `<版本>.txt` 进 `versions/`（**首行 `发布时间：YYYY-MM-DD`**，其余每行一条更新）；② 跑 `python scripts/sync_changelog.py` 重建 `changelog.html` 的内嵌快照；③ 一起提交推送。**用 waypoint 的 `scripts/release-dashboard.py` 发版时，①②会自动完成并随版本文件一起提交推送，无需手动操作。** 未发版的版本不要拷入。内嵌快照保证首屏一次显示到位、离线可用；不跑脚本页面仍会通过 GitHub API 异步补新版本，但会先显示旧版再刷新一次 |
 | 版本号 / 下载链接 | 主页已从 `waypoint-data` 的 `update.json` 动态读取，一般无需手改 |
 | QQ 群二维码 | 替换 `assets/qq-group.jpg`（建议宽度 ≤700px、≤100KB） |
 | 公众号二维码 | 替换 `assets/gzh.jpg` |
